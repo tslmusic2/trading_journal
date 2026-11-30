@@ -2,18 +2,55 @@ import express from 'express'
 import cors from 'cors'
 import { authRouter } from './routers/authRouters.ts'
 import { tradesRouter } from './routers/tradesRouters.ts'
+import { tradingAccountsRouter } from './routers/tradingAccountsRouters.ts'
+import { calendarRouter } from './routers/calendarRouters.ts'
+import session from 'express-session'
+import connectPgSimple from 'connect-pg-simple'
+
+import { pool } from './data/database.ts'
 
 const PORT = 8000
 
 
-const app = express()
+export const app = express()
 
 app.use(cors())
 app.use(express.json())
 
+//------------------Sessions----------
+const sessionSecret = process.env.SESSION_SECRET	
 
-app.use('api/auth', authRouter)
-app.use('api/trades', tradesRouter)
+if (!sessionSecret) {	
+    throw new Error('SESSION_SECRET is not configured')	
+}	
+
+const PgSessionStore = connectPgSimple(session)
+
+const sessionStore = new PgSessionStore({
+    pool: pool
+})
+
+app.use(session({
+    store: sessionStore,	
+    secret: sessionSecret,	
+    resave: false,	
+    rolling: true,
+    name: 'trading_journal.sid',
+    saveUninitialized: false,	
+    cookie: {	
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 1000 * 60 * 60 * 2
+    }	
+}))	
+//--------------------------------------
+
+
+app.use('/api/auth', authRouter)
+app.use('/api/trades', tradesRouter)
+app.use('/api/trading-accounts', tradingAccountsRouter)
+app.use('/api/calendar', calendarRouter)
 
 
 
@@ -22,4 +59,4 @@ app.use((req, res) => {
 })
 
 
-app.listen(PORT, () => {`Connected on port: ${PORT}`})
+app.listen(PORT, () => console.log(`Server listening on port: ${PORT}`))

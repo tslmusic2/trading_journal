@@ -1,9 +1,11 @@
 import express from 'express'
-
+import { registerUser } from '../handlers/auth/registerUser.ts'
+import { loginUser } from '../handlers/auth/loginUser.ts'
+import { logoutUser } from '../handlers/auth/logoutUser.ts'
 
 export const authRouter = express.Router()
 
 
-authRouter.get('/register') //register user
-authRouter.post('/login') //login user
-authRouter.post('/logout') //logout user
+authRouter.post('/register', registerUser) //register user
+authRouter.post('/login', loginUser) //login user
+authRouter.post('/logout', logoutUser) //logout user

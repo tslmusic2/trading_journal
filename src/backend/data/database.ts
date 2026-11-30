@@ -11,3 +11,8 @@ if (!connectionString) {
 }
 
 export const pool = new Pool({connectionString})
+
+pool.on('error', (err) => {
+    console.error('Unexpected PostgreSQL pool error:', err)
+})
+
