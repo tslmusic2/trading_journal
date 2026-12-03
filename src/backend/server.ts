@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import { authRouter } from './routers/authRouters.ts'
+import { addTradesRouter } from './routers/addTradesRouters.ts'
 import { tradesRouter } from './routers/tradesRouters.ts'
 import { tradingAccountsRouter } from './routers/tradingAccountsRouters.ts'
 import { calendarRouter } from './routers/calendarRouters.ts'
@@ -48,8 +49,9 @@ app.use(session({
 
 
 app.use('/api/auth', authRouter)
-app.use('/api/trades', tradesRouter)
 app.use('/api/trading-accounts', tradingAccountsRouter)
+app.use('/api/add-trades', addTradesRouter)
+app.use('/api/trades', tradesRouter)
 app.use('/api/calendar', calendarRouter)
 
 

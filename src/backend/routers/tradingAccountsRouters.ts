@@ -1,16 +1,18 @@
 import express from 'express'
-
+import { getAccounts } from '../handlers/tradingAccounts/getAccounts.ts'
+import { requireAuth } from '../middleware/requireAuth.ts'
+import { addNewAccount } from '../handlers/tradingAccounts/addNewAccount.ts'
+import { deleteAccount } from '../handlers/tradingAccounts/deleteAccount.ts'
+import { updateAccount } from '../handlers/tradingAccounts/updateAccount.ts'
+import { archiveAccount } from '../handlers/tradingAccounts/archiveAccount.ts'
 
 export const tradingAccountsRouter = express.Router()
 
+tradingAccountsRouter.use(requireAuth)
 
-//tradingAccountsRouter.get('/') //get accounts
-//tradingAccountsRouter.post('/') //add new account
-//tradingAccountsRouter.patch('/') //update existing account
-//tradingAccountsRouter.delete('/') //delete existing account
+tradingAccountsRouter.get('/', getAccounts) //get accounts
+tradingAccountsRouter.post('/', addNewAccount) //add new account
+tradingAccountsRouter.patch('/:id', updateAccount) //update existing account
+tradingAccountsRouter.patch('/:id/archive', archiveAccount) //Archive existing account with data associated to it
+tradingAccountsRouter.delete('/:id', deleteAccount) //delete existing account with no data associated to it
 
-
-//tradingAccountsRouter.put('/') //????????change an account?????  keep same data but new account number?
-//if someone changed brokers for example.  doesnt want to lose al their data
-     //they just want to change the account number OR still have acces to the old account
-          //data so they use ALL the data from both accounts for stat analysis

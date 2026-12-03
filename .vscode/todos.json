@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "id": "b147c7a0-9f26-4494-87c6-cd2a5380a3f0",
+      "title": "getAccounts.ts",
+      "done": false,
+      "note": "add ability to get an archived account",
+      "createdAt": 1796226875600,
+      "updatedAt": 1796264592635,
+      "order": 1
+    }
+  ]
+}
