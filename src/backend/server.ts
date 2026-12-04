@@ -1,12 +1,13 @@
 import express from 'express'
 import cors from 'cors'
 import { authRouter } from './routers/authRouters.ts'
-import { addTradesRouter } from './routers/addTradesRouters.ts'
 import { tradesRouter } from './routers/tradesRouters.ts'
 import { tradingAccountsRouter } from './routers/tradingAccountsRouters.ts'
 import { calendarRouter } from './routers/calendarRouters.ts'
+import { importsRouter } from './routers/importsRouters.ts'
 import session from 'express-session'
 import connectPgSimple from 'connect-pg-simple'
+import { uploadErrorHandler } from './middleware/csvUpload.ts'
 
 import { pool } from './data/database.ts'
 
@@ -50,11 +51,14 @@ app.use(session({
 
 app.use('/api/auth', authRouter)
 app.use('/api/trading-accounts', tradingAccountsRouter)
-app.use('/api/add-trades', addTradesRouter)
+app.use('/api/imports', importsRouter)
+
+
 app.use('/api/trades', tradesRouter)
 app.use('/api/calendar', calendarRouter)
 
 
+app.use(uploadErrorHandler)
 
 app.use((req, res) => {
     res.status(404).json({message: 'Endpoint not found'})

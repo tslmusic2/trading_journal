@@ -1,0 +1,73 @@
+<!DOCTYPE html >
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <script>
+            (function() {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = saved || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            })();
+        </script>
+
+        <link rel="stylesheet" href="../css/styles.css">
+
+        <title>Anomaly Trading Journal</title>
+    </head>
+
+
+    <body>
+
+        <header class="nav-container">
+
+            <nav class="navbar">
+
+                <ul class="nav-list">
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">Anomaly Trading</a>
+                    </li>
+
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">Calendar</a>
+                    </li>
+                    
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">Trades</a>
+                    </li>
+
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">Subscriptions</a>
+                    </li>
+
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">Light/Dark mode</a>
+                    </li>
+
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">User Icon Info</a>
+                    </li>
+
+                    <li class="nav-list-item">
+                        <a src="#" class="link  nav-link">Gear Icon/Settings</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </header>
+
+
+
+        
+        <!---------------MAY NOT NEED/WANT FOOTER----------------->
+
+        <script type="module" src="./dist/frontend.js"></script>
+
+    </body>
+
+
+<html>

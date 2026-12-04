@@ -6,9 +6,13 @@ export const tradesRouter = express.Router()
 
 tradesRouter.use(requireAuth)
 
-//tradesRouter.get('/', getTrades) //get all trades     //add filters and sorting here??
-//tradesRouter.get('/:id', getSingleTrade) //get 1 trade
-//tradesRouter.post('/', addNewTrade) //post a trade
-//tradesRouter.delete('/', deleteTrade) //delete a trade      any issues with this in database?????
 
-//tradesRouter.patch('/', updateTrade) //update field/add notes to a trade     which fields are updatable? only nullables?
+
+//tradesRouter.get('/', getTrades) //get all trades    //needs to turn executions into trades //add filters and sorting here??
+
+//tradesRouter.get('/:id', getSingleTrade) //get 1 trade
+
+
+// 1 tradesRouter.patch('/:id/exclude', excludeTrade) //turns excluded_from_stats to true or false
+
+// 3 tradesRouter.patch('/', updateTrade) //update ONLY  stoploss_price, premarket_grade, notes

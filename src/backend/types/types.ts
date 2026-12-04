@@ -7,7 +7,7 @@ declare module 'express-session' {
 }
 
 
-
+//======== Validation Types ==========
 export type ValidateEmailPWResult = 
 { valid: true, email:string, password: string } |
 { valid: false, message: string }
@@ -21,7 +21,7 @@ export type ValidateIdResult =
 { valid: false, message: string }
 
 
-
+//======== Database Types ==========
 export type UserDbRow = {
     id: number
     email: string
@@ -29,6 +29,31 @@ export type UserDbRow = {
     created_at?: string
 }
 
+
+export type DasCsvRow = {
+    row_number: number,
+    Time: string,
+    Symbol: string,
+    Side: 'B' | 'S' | 'SS' | 'BC',
+    Price: string,
+    Qty: number,
+    Route?: string | undefined,
+    Broker: string | undefined,
+    Account: string,
+    Type: string | undefined
+}
+
+export type ExecutionsRow = {
+    Time: string,
+    Symbol: string,
+    Side: string,
+    Price: number,
+    Qty: number,
+    Route: string,
+    Broker: string,
+    Account: string,
+    Type: 'margin' | 'short'
+}
 
 
 

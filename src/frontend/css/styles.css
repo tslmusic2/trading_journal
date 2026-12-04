@@ -6,3 +6,27 @@ body {
     margin: 0;
     padding: 0;
 }
+
+:root {
+    /* Light Mode (Default) */
+    --main-background: #F3F4F6;       /* Off-White Mist */
+    --secondary-background: #FFFFFF;  /* Pure Crisp White */
+    --primary-color: #1D4ED8;         /* Royal Sapphire */
+    --main-text: #0A0A0C;             /* Pitch Onyx */
+    --secondary-text: #DBEAFE;        /* Pale Sky Tint */
+    --accent-text: #CA8A04;           /* Deep Ochre */
+         /* OR try Rich Amber #B45309 */
+    --accent-text-light: #FEF3C7;     /* Soft Champagne Tint */
+}
+
+
+[data-theme="dark"] {
+    /* Dark Mode Overrides */
+    --main-background: #0A0A0C;       /* Pitch Onyx */
+    --secondary-background: #1F242D;  /* Deep Steel */
+    --primary-color: #1D4ED8;         /* Royal Sapphire */
+    --main-text: #F3F4F6;             /* Off-White Mist */
+    --secondary-text: #DBEAFE;        /* Pale Sky Tint */
+    --accent-text: #EAB308;           /* Champagne Gold */
+    --accent-text-light: #FEF3C7;     /* Soft Champagne Tint */
+}
